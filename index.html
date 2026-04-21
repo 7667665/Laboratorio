@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipos del Laboratorio — ESFOT</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #111827;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --green: #00ff88;
+    --amber: #ffb800;
+    --red: #ff4444;
+    --text: #c8ddf0;
+    --dim: #4a6080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* SCANLINES overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,212,255,0.015) 2px,
+      rgba(0,212,255,0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 28px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .logo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .slide-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--dim);
+    letter-spacing: 2px;
+  }
+
+  .slide-counter span {
+    color: var(--accent);
+    font-size: 18px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.4s ease;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 820px;
+    animation: fadeSlide 0.35s ease;
+  }
+
+  .slide.active { display: flex; flex-direction: column; gap: 20px; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SLIDE TYPES */
+  .slide-title {
+    text-align: center;
+    padding: 48px 24px;
+    background: radial-gradient(ellipse at center, #0d2140 0%, var(--bg) 70%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .slide-title .big-icon { font-size: 80px; margin-bottom: 20px; display: block; }
+  .slide-title h1 { font-size: 2.2em; font-weight: 800; color: #fff; line-height: 1.2; }
+  .slide-title h1 span { color: var(--accent); }
+  .slide-title p { margin-top: 12px; color: var(--dim); font-size: 1em; }
+
+  .slide-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .equipment-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    flex: 1;
+  }
+
+  .equipment-card .eq-icon {
+    font-size: 56px;
+    display: block;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .equipment-card h2 {
+    font-size: 1.5em;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .equipment-card .model {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+  }
+
+  .equipment-card p {
+    font-size: 0.95em;
+    color: var(--text);
+    line-height: 1.7;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fact {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.88em;
+    line-height: 1.5;
+  }
+
+  .fact .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .fact strong { color: var(--accent); }
+
+  .side-panel {
+    width: 200px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mini-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .mini-card .mini-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+  .mini-card .mini-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+  .mini-card .mini-value { font-family: 'Share Tech Mono', monospace; font-size: 1.1em; color: var(--green); margin-top: 2px; }
+
+  /* TIP BOX */
+  .tip-box {
+    background: linear-gradient(135deg, rgba(0,255,136,0.08), rgba(0,212,255,0.08));
+    border: 1px solid rgba(0,255,136,0.25);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.88em;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tip-box .tip-icon { font-size: 20px; flex-shrink: 0; }
+  .tip-box strong { color: var(--green); }
+
+  /* QUIZ SLIDE */
+  .quiz-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+  }
+
+  .quiz-card h2 {
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .quiz-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .question {
+    font-size: 1.1em;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: rgba(30,58,95,0.4);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.9em;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover { border-color: var(--accent); background: rgba(0,212,255,0.1); color: #fff; }
+  .option-btn.correct { border-color: var(--green); background: rgba(0,255,136,0.15); color: var(--green); }
+  .option-btn.wrong { border-color: var(--red); background: rgba(255,68,68,0.1); color: var(--red); }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    display: none;
+    animation: fadeSlide 0.3s ease;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.ok { background: rgba(0,255,136,0.1); border: 1px solid var(--green); color: var(--green); }
+  .feedback.fail { background: rgba(255,68,68,0.1); border: 1px solid var(--red); color: var(--red); }
+
+  /* SUMMARY */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .summary-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .summary-item:hover { border-color: var(--accent); }
+  .summary-item .s-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+  .summary-item .s-name { font-size: 0.8em; font-weight: 600; color: #fff; }
+  .summary-item .s-desc { font-size: 0.72em; color: var(--dim); margin-top: 4px; }
+
+  /* NAVIGATION */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .nav-btn:disabled { opacity: 0.25; cursor: default; }
+  .nav-btn.primary { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.primary:hover { background: var(--accent); color: var(--bg); }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .dot.active { background: var(--accent); box-shadow: 0 0 6px var(--accent); width: 20px; border-radius: 4px; }
+
+  @media (max-width: 600px) {
+    .slide-content { flex-direction: column; }
+    .side-panel { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .mini-card { flex: 1; min-width: 80px; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚡ ESFOT · Lab Electrónica</div>
+  <div class="slide-counter">DIAP <span id="cur">1</span> / <span id="tot">—</span></div>
+</header>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<main id="slides-container">
+
+  <!-- SLIDE 0: PORTADA -->
+  <div class="slide active" id="slide-0">
+    <div class="slide-title">
+      <span class="big-icon">🔬</span>
+      <h1>Equipos del<br><span>Laboratorio</span></h1>
+      <p>Conoce cada instrumento · Para qué sirve · Cómo usarlo</p>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">👆</span>
+      <div>Usa los botones <strong>SIGUIENTE / ANTERIOR</strong> para navegar. Hay una pregunta rápida al final de cada equipo. ¡Sin presión!</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: OSCILOSCOPIO -->
+  <div class="slide" id="slide-1">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">📺</span>
+        <h2>Osciloscopio</h2>
+        <div class="model">TEKTRONIX TDS 1012</div>
+        <p>Muestra en pantalla la <strong>forma de una señal eléctrica</strong> a lo largo del tiempo. Es como ver la señal "dibujada".</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">📡</span><div><strong>2 canales</strong> — puede ver 2 señales al mismo tiempo (CH1 y CH2)</div></div>
+          <div class="fact"><span class="icon">🔁</span><div><strong>100 MHz</strong> de ancho de banda — detecta señales muy rápidas</div></div>
+          <div class="fact"><span class="icon">📏</span><div>Mide <strong>voltaje, frecuencia y período</strong> automáticamente</div></div>
+          <div class="fact"><span class="icon">🔌</span><div>Se conecta al circuito con <strong>puntas de prueba (probes)</strong></div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">⚡</span>
+          <div class="mini-label">Eje Y</div>
+          <div class="mini-value">Voltaje</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">⏱️</span>
+          <div class="mini-label">Eje X</div>
+          <div class="mini-value">Tiempo</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🎚️</span>
+          <div class="mini-label">Control clave</div>
+          <div class="mini-value">TRIGGER</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Truco:</strong> Presiona <strong>AUTOSET</strong> y el osciloscopio ajusta todo automáticamente. ¡Es el botón mágico para empezar!</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: QUIZ OSCILOSCOPIO -->
+  <div class="slide" id="slide-2">
+    <div class="quiz-card">
+      <h2>✏️ Pregunta rápida</h2>
+      <div class="quiz-num">OSCILOSCOPIO</div>
+      <div class="question">¿Qué muestra el eje Y (vertical) en la pantalla del osciloscopio?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this, false)">A) El tiempo</button>
+        <button class="option-btn" onclick="checkAnswer(this, true)">B) El voltaje</button>
+        <button class="option-btn" onclick="checkAnswer(this, false)">C) La resistencia</button>
+        <button class="option-btn" onclick="checkAnswer(this, false)">D) La frecuencia</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: GENERADOR DE FUNCIONES -->
+  <div class="slide" id="slide-3">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">〰️</span>
+        <h2>Generador de Funciones</h2>
+        <div class="model">RIGOL DG1042Z</div>
+        <p><strong>Crea señales eléctricas</strong> de diferentes formas. Es como el "actor" que genera la señal que el osciloscopio "graba".</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">🌊</span><div>Genera señal <strong>Senoidal</strong> — la más común en AC (corriente alterna)</div></div>
+          <div class="fact"><span class="icon">⬜</span><div>Genera señal <strong>Cuadrada</strong> — muy usada en circuitos digitales</div></div>
+          <div class="fact"><span class="icon">📐</span><div>Genera señal <strong>Triangular</strong> — para pruebas especiales</div></div>
+          <div class="fact"><span class="icon">🎛️</span><div>Se ajusta <strong>frecuencia, amplitud y offset</strong> desde el panel</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">🔢</span>
+          <div class="mini-label">Frec. máx.</div>
+          <div class="mini-value">40 MHz</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔌</span>
+          <div class="mini-label">Salida</div>
+          <div class="mini-value">BNC</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🤝</span>
+          <div class="mini-label">Se usa con</div>
+          <div class="mini-value">Osciloscopio</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Recuerda:</strong> El generador <em>crea</em> la señal y el osciloscopio la <em>ve</em>. Siempre van en pareja en el laboratorio.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: MULTIMETRO BANCO -->
+  <div class="slide" id="slide-4">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🖥️</span>
+        <h2>Multímetro de Banco</h2>
+        <div class="model">GW INSTEK GDM-8245</div>
+        <p>Mide magnitudes eléctricas con <strong>alta precisión</strong>. Es más exacto que el multímetro portátil por eso se llama "de banco" — siempre está fijo.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">🔋</span><div>Mide <strong>voltaje DC y AC</strong> con gran precisión</div></div>
+          <div class="fact"><span class="icon">⚡</span><div>Mide <strong>corriente</strong> y <strong>resistencia</strong></div></div>
+          <div class="fact"><span class="icon">📊</span><div>Pantalla grande de <strong>4½ dígitos</strong> — muestra decimales muy finos</div></div>
+          <div class="fact"><span class="icon">🔌</span><div>Se alimenta de la red eléctrica, no necesita baterías</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">🎯</span>
+          <div class="mini-label">Precisión</div>
+          <div class="mini-value">0.03%</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">📋</span>
+          <div class="mini-label">Dígitos</div>
+          <div class="mini-value">4½</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Diferencia clave:</strong> El multímetro de banco es para <strong>mediciones exactas</strong>. El Fluke portátil es para mediciones rápidas en campo.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: MULTIMETRO PORTATIL -->
+  <div class="slide" id="slide-5">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🟡</span>
+        <h2>Multímetro Portátil</h2>
+        <div class="model">FLUKE 77</div>
+        <p>El instrumento más <strong>usado en la práctica diaria</strong>. Compacto, resistente y confiable. Mide voltaje, corriente, resistencia y más.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">🔋</span><div>Mide <strong>VDC, VAC, ADC, AAC</strong> y <strong>Ω (ohms)</strong></div></div>
+          <div class="fact"><span class="icon">🔊</span><div><strong>Continuidad</strong> — pita si hay conexión eléctrica (útil para verificar cables)</div></div>
+          <div class="fact"><span class="icon">🛡️</span><div>Categoría <strong>CAT III</strong> — seguro para usar en instalaciones eléctricas</div></div>
+          <div class="fact"><span class="icon">🔴🔵</span><div>Sonda <strong>roja = positivo (+)</strong>, sonda <strong>negra = negativo (−)</strong></div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">🏷️</span>
+          <div class="mini-label">Marca</div>
+          <div class="mini-value">FLUKE</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔒</span>
+          <div class="mini-label">Categoría</div>
+          <div class="mini-value">CAT III</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔊</span>
+          <div class="mini-label">Función</div>
+          <div class="mini-value">Continuidad</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Regla de oro:</strong> Nunca midas corriente poniendo las puntas en paralelo al componente. La corriente siempre va <strong>en serie</strong>.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: QUIZ MULTIMETRO -->
+  <div class="slide" id="slide-6">
+    <div class="quiz-card">
+      <h2>✏️ Pregunta rápida</h2>
+      <div class="quiz-num">MULTÍMETRO</div>
+      <div class="question">¿De qué color es la sonda positiva (+) del multímetro?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this, false)">A) Negro</button>
+        <button class="option-btn" onclick="checkAnswer(this, true)">B) Rojo</button>
+        <button class="option-btn" onclick="checkAnswer(this, false)">C) Azul</button>
+        <button class="option-btn" onclick="checkAnswer(this, false)">D) Amarillo</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: FUENTE DC -->
+  <div class="slide" id="slide-7">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🔌</span>
+        <h2>Fuente de Alimentación DC</h2>
+        <div class="model">GW INSTEK GPS-3303</div>
+        <p>Proporciona voltaje y corriente <strong>continua y estable</strong> para alimentar circuitos. Es como la "batería perfecta" del laboratorio.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">3️⃣</span><div><strong>3 canales independientes</strong> — puede dar 3 voltajes distintos al mismo tiempo</div></div>
+          <div class="fact"><span class="icon">🎚️</span><div>Perillas para ajustar <strong>VOLTAGE</strong> (voltios) y <strong>CURRENT</strong> (amperios)</div></div>
+          <div class="fact"><span class="icon">🔗</span><div>Modos <strong>SERIES y PARALLEL</strong> para combinar canales y obtener más voltaje o más corriente</div></div>
+          <div class="fact"><span class="icon">🛡️</span><div>Protección contra <strong>cortocircuito y sobrecorriente</strong></div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">⚡</span>
+          <div class="mini-label">Voltaje máx.</div>
+          <div class="mini-value">30V x3</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔋</span>
+          <div class="mini-label">Corriente</div>
+          <div class="mini-value">3A x3</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Siempre:</strong> Configura el voltaje <em>antes</em> de conectar el circuito. Y pon el límite de corriente bajo para proteger tus componentes.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: TRANSFORMADOR -->
+  <div class="slide" id="slide-8">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🔄</span>
+        <h2>Transformador ESFOT</h2>
+        <div class="model">MÓDULO DIDÁCTICO · RELACIÓN 1:1</div>
+        <p>Transfiere energía eléctrica entre dos circuitos <strong>sin contacto directo</strong>, cambiando (o no) el voltaje. Este tiene relación 1:1.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">1️⃣</span><div>Relación <strong>1:1</strong> = voltaje de salida igual al de entrada (120V → 120V)</div></div>
+          <div class="fact"><span class="icon">🔒</span><div><strong>Aislamiento galvánico</strong> — separa eléctricamente primario y secundario (seguridad)</div></div>
+          <div class="fact"><span class="icon">🔃</span><div>Solo funciona con <strong>corriente alterna (AC)</strong>, no con DC</div></div>
+          <div class="fact"><span class="icon">🧲</span><div>Funciona por <strong>inducción electromagnética</strong> — campo magnético en el núcleo</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">📥</span>
+          <div class="mini-label">Primario</div>
+          <div class="mini-value">120V / 5A</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">📤</span>
+          <div class="mini-label">Secundario</div>
+          <div class="mini-value">120V / 5A</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">⚖️</span>
+          <div class="mini-label">Relación</div>
+          <div class="mini-value">1 : 1</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Recuerda:</strong> Si la relación fuera 2:1, el voltaje se dividiría a la mitad. Si fuera 1:2, se duplicaría. La relación lo es todo en transformadores.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: REOSTATO -->
+  <div class="slide" id="slide-9">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🎚️</span>
+        <h2>Reóstato</h2>
+        <div class="model">EUREN · RESISTENCIA VARIABLE DE POTENCIA</div>
+        <p>Una <strong>resistencia que se puede ajustar</strong> girando o deslizando un cursor. Controla cuánta corriente pasa por el circuito.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">↔️</span><div>El cursor deslizante cambia la resistencia entre <strong>0 Ω y el máximo</strong></div></div>
+          <div class="fact"><span class="icon">🌡️</span><div>Bobinado de <strong>alambre de nicromo</strong> — soporta alta temperatura</div></div>
+          <div class="fact"><span class="icon">💪</span><div>Diseñado para <strong>alta potencia</strong> — no se quema como las resistencias pequeñas</div></div>
+          <div class="fact"><span class="icon">🔬</span><div>Uso en lab: <strong>variar carga, limitar corriente, controlar brillo o velocidad</strong></div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">🎛️</span>
+          <div class="mini-label">Tipo</div>
+          <div class="mini-value">Lineal</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">♨️</span>
+          <div class="mini-label">Alambre</div>
+          <div class="mini-value">Nicromo</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Diferencia:</strong> Reóstato = controla <em>corriente</em> (2 terminales). Potenciómetro = controla <em>voltaje</em> (3 terminales). ¡Distintos usos!</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: QUIZ REOSTATO -->
+  <div class="slide" id="slide-10">
+    <div class="quiz-card">
+      <h2>✏️ Pregunta rápida</h2>
+      <div class="quiz-num">REÓSTATO</div>
+      <div class="question">¿Para qué sirve el reóstato en un circuito?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkAnswer(this, false)">A) Para medir voltaje</button>
+        <button class="option-btn" onclick="checkAnswer(this, false)">B) Para generar señales AC</button>
+        <button class="option-btn" onclick="checkAnswer(this, true)">C) Para variar/controlar la corriente</button>
+        <button class="option-btn" onclick="checkAnswer(this, false)">D) Para transformar voltaje</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: RESISTENCIAS -->
+  <div class="slide" id="slide-11">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🟫</span>
+        <h2>Tablero de Resistencias</h2>
+        <div class="model">MÓDULO DIDÁCTICO ESFOT</div>
+        <p>Colección de <strong>diferentes tipos de resistencias</strong> montadas con borneras para facilitar la conexión en prácticas.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">⬜</span><div><strong>Resistencias de potencia</strong> (blancas, grandes) — disipan varios watts sin quemarse</div></div>
+          <div class="fact"><span class="icon">🟢</span><div><strong>Resistencia de precisión</strong> (verde) — valor exacto, mínima tolerancia</div></div>
+          <div class="fact"><span class="icon">🎨</span><div><strong>Código de colores</strong> en las pequeñas — cada banda indica un dígito del valor</div></div>
+          <div class="fact"><span class="icon">🔩</span><div>Borneras laterales para conectar sin soldar — ideal para laboratorio</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">🎨</span>
+          <div class="mini-label">Código</div>
+          <div class="mini-value">4 bandas</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">📐</span>
+          <div class="mini-label">Unidad</div>
+          <div class="mini-value">Ohm (Ω)</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🎨</span>
+      <div><strong>Mnemónica de colores:</strong> <strong>N</strong>egro <strong>M</strong>arrón <strong>R</strong>ojo <strong>N</strong>aranja <strong>A</strong>marillo <strong>V</strong>erde <strong>A</strong>zul <strong>V</strong>ioleta <strong>G</strong>ris <strong>B</strong>lanco = 0 1 2 3 4 5 6 7 8 9</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: RESUMEN -->
+  <!-- SLIDE 12: BOBINA INDUCTORA -->
+  <div class="slide" id="slide-12">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🧲</span>
+        <h2>Bobina Inductora</h2>
+        <div class="model">NÚCLEO DE HIERRO LAMINADO · DIDÁCTICO</div>
+        <p>Es un <strong>enrollado de alambre de cobre</strong> sobre un núcleo de hierro. Almacena energía en forma de <strong>campo magnético</strong> cuando pasa corriente.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">🟠</span><div>El <strong>alambre de cobre esmaltado</strong> (color naranja/dorado) forma las espiras del devanado</div></div>
+          <div class="fact"><span class="icon">🟫</span><div>El <strong>núcleo de hierro laminado</strong> (forma de E/I) concentra y guía el campo magnético</div></div>
+          <div class="fact"><span class="icon">⚡</span><div>Al pasar corriente AC, genera un <strong>campo magnético variable</strong> — base del transformador</div></div>
+          <div class="fact"><span class="icon">📐</span><div>Más espiras = mayor <strong>inductancia (L)</strong>, medida en Henrios (H)</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">📐</span>
+          <div class="mini-label">Unidad</div>
+          <div class="mini-value">Henrio (H)</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔁</span>
+          <div class="mini-label">Funciona con</div>
+          <div class="mini-value">AC</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🧱</span>
+          <div class="mini-label">Núcleo</div>
+          <div class="mini-value">Hierro</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Concepto clave:</strong> Esta bobina sola es un <em>inductor</em>. Si le pones otra bobina al lado compartiendo el núcleo, ya tienes un <strong>transformador</strong>. ¡Así de simple es el principio!</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: TRANSFORMADOR TOROIDAL -->
+  <div class="slide" id="slide-13">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🔵</span>
+        <h2>Transformador Toroidal</h2>
+        <div class="model">MÓDULO DIDÁCTICO ESFOT · NÚCLEO TOROIDE</div>
+        <p>Transformador con <strong>núcleo en forma de dona (toroide)</strong>. Más eficiente que el rectangular porque el campo magnético queda casi completamente dentro del núcleo.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">🍩</span><div>Forma <strong>toroidal (circular)</strong> — el campo magnético no "escapa", menos interferencia</div></div>
+          <div class="fact"><span class="icon">⚡</span><div><strong>Más eficiente</strong> que núcleos laminados rectangulares — menos pérdidas de energía</div></div>
+          <div class="fact"><span class="icon">🔇</span><div>Genera <strong>menos ruido (zumbido)</strong> que transformadores convencionales</div></div>
+          <div class="fact"><span class="icon">🔩</span><div>Montado con <strong>borneras accesibles</strong> para conectar primario y secundario fácilmente</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">🍩</span>
+          <div class="mini-label">Núcleo</div>
+          <div class="mini-value">Toroide</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">📈</span>
+          <div class="mini-label">Eficiencia</div>
+          <div class="mini-value">&gt; 95%</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔇</span>
+          <div class="mini-label">Ruido</div>
+          <div class="mini-value">Mínimo</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Comparación:</strong> Núcleo laminado (rectangular) = económico, más común. Núcleo toroidal = más caro pero <strong>más eficiente y silencioso</strong>. Ambos hacen lo mismo, distinta forma.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: INTERRUPTOR BIPOLAR -->
+  <div class="slide" id="slide-14">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">🔵</span>
+        <h2>Interruptor Bipolar</h2>
+        <div class="model">MÓDULO DIDÁCTICO ESFOT</div>
+        <p>Interruptor mecánico que <strong>corta o conecta dos conductores al mismo tiempo</strong> (doble polo). Aísla completamente un circuito con un solo movimiento.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">2️⃣</span><div><strong>Doble polo</strong> — interrumpe fase Y neutro simultáneamente, más seguro que el unipolar</div></div>
+          <div class="fact"><span class="icon">🔒</span><div>Posición <strong>ON</strong> = circuito cerrado (pasa corriente) / <strong>OFF</strong> = circuito abierto (no pasa)</div></div>
+          <div class="fact"><span class="icon">🏠</span><div>Es el mismo principio que los <strong>breakers del tablero eléctrico</strong> de tu casa</div></div>
+          <div class="fact"><span class="icon">🛡️</span><div>Permite <strong>aislar completamente</strong> un equipo antes de hacer mantenimiento — seguridad</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">⚡</span>
+          <div class="mini-label">Polos</div>
+          <div class="mini-value">2 (Bipolar)</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔘</span>
+          <div class="mini-label">Acción</div>
+          <div class="mini-value">ON / OFF</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">🔧</span>
+          <div class="mini-label">Tipo</div>
+          <div class="mini-value">Mecánico</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Regla de seguridad:</strong> Antes de tocar cualquier circuito energizado, <strong>abre el interruptor bipolar primero</strong>. Nunca trabajes con el circuito encendido.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: FUSIBLE -->
+  <div class="slide" id="slide-15">
+    <div class="slide-content">
+      <div class="equipment-card">
+        <span class="eq-icon">⚡</span>
+        <h2>Fusible y Portafusible</h2>
+        <div class="model">MÓDULO DIDÁCTICO ESFOT</div>
+        <p>El fusible es un <strong>componente de protección</strong>. Tiene un filamento que se funde si pasa demasiada corriente, abriendo el circuito y salvando los demás componentes.</p>
+        <div class="facts">
+          <div class="fact"><span class="icon">🔥</span><div>Si la corriente supera el valor nominal, el <strong>filamento se funde</strong> y corta el circuito en milisegundos</div></div>
+          <div class="fact"><span class="icon">🎯</span><div>Es un <strong>componente de sacrificio</strong> — se destruye él para proteger el equipo más caro</div></div>
+          <div class="fact"><span class="icon">🔢</span><div>Tiene un valor en <strong>Amperios (A)</strong> impreso — ese es el límite que soporta</div></div>
+          <div class="fact"><span class="icon">🔌</span><div>El <strong>portafusible blanco</strong> facilita cambiar el fusible quemado sin herramientas</div></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="mini-card">
+          <span class="mini-icon">💀</span>
+          <div class="mini-label">Si funde...</div>
+          <div class="mini-value">Se reemplaza</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">📏</span>
+          <div class="mini-label">Unidad</div>
+          <div class="mini-value">Amperios (A)</div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-icon">⏱️</span>
+          <div class="mini-label">Respuesta</div>
+          <div class="mini-value">Milisegundos</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Error común:</strong> Reemplazar un fusible quemado por uno de <strong>mayor amperaje</strong> para que "no se queme". Eso elimina la protección y puede causar incendio. Siempre usa el mismo valor.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 16: RESUMEN -->
+  <div class="slide" id="slide-16">
+    <div style="text-align:center; margin-bottom: 16px;">
+      <div style="font-size: 2em; font-weight: 800; color: #fff;">🏆 ¡Ya conoces el lab!</div>
+      <div style="color: var(--dim); margin-top: 6px; font-size: 0.9em;">Repaso rápido de todos los equipos</div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <span class="s-icon">📺</span>
+        <div class="s-name">Osciloscopio</div>
+        <div class="s-desc">Ve la forma de la señal</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">〰️</span>
+        <div class="s-name">Generador</div>
+        <div class="s-desc">Crea señales eléctricas</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🖥️</span>
+        <div class="s-name">Multímetro Banco</div>
+        <div class="s-desc">Mide con alta precisión</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🟡</span>
+        <div class="s-name">Fluke Portátil</div>
+        <div class="s-desc">Mide rápido en campo</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🔌</span>
+        <div class="s-name">Fuente DC</div>
+        <div class="s-desc">Alimenta los circuitos</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🔄</span>
+        <div class="s-name">Transformador 1:1</div>
+        <div class="s-desc">Aísla circuitos AC</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🎚️</span>
+        <div class="s-name">Reóstato</div>
+        <div class="s-desc">Controla la corriente</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🟫</span>
+        <div class="s-name">Resistencias</div>
+        <div class="s-desc">Limitan la corriente</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🧲</span>
+        <div class="s-name">Bobina Inductora</div>
+        <div class="s-desc">Almacena campo magnético</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">🔵</span>
+        <div class="s-name">Interruptor Bipolar</div>
+        <div class="s-desc">Aísla el circuito ON/OFF</div>
+      </div>
+      <div class="summary-item">
+        <span class="s-icon">⚡</span>
+        <div class="s-name">Fusible</div>
+        <div class="s-desc">Protege contra sobrecorriente</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<nav>
+  <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>◀ ANTERIOR</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn primary" id="nextBtn" onclick="navigate(1)">SIGUIENTE ▶</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  document.getElementById('tot').textContent = total;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    // Reset quiz feedback on quiz slides
+    const feedbackEl = slides[current].querySelector('.feedback');
+    if (feedbackEl) {
+      feedbackEl.className = 'feedback';
+      feedbackEl.textContent = '';
+      slides[current].querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = false;
+        b.className = 'option-btn';
+      });
+    }
+
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+
+    document.getElementById('cur').textContent = current + 1;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === total - 1;
+    document.getElementById('nextBtn').textContent = current === total - 1 ? '✓ FIN' : 'SIGUIENTE ▶';
+    document.getElementById('progress').style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  function navigate(dir) { goTo(Math.max(0, Math.min(total - 1, current + dir))); }
+
+  function checkAnswer(btn, isCorrect) {
+    var slide = btn.closest('.slide');
+    var allBtns = slide.querySelectorAll('.option-btn');
+    var feedback = slide.querySelector('.feedback');
+
+    allBtns.forEach(function(b) { b.disabled = true; });
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    if (!isCorrect) {
+      allBtns.forEach(function(b) {
+        var attr = b.getAttribute('onclick') || '';
+        if (attr.indexOf('true') !== -1) b.classList.add('correct');
+      });
+    }
+
+    feedback.className = 'feedback show ' + (isCorrect ? 'ok' : 'fail');
+    feedback.textContent = isCorrect
+      ? '\u2705 \u00a1Correcto! Muy bien.'
+      : '\u274c No exactamente. La respuesta correcta est\u00e1 marcada en verde.';
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+  });
+
+  // Init progress
+  document.getElementById('progress').style.width = (1 / total * 100) + '%';
+</script>
+</body>
+</html>
